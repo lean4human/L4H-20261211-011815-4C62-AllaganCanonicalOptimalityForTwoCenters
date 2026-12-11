@@ -24,6 +24,30 @@
           "value": "该猜想若成立，将确定小侧顶点数比列表大小多二时、列表大小至少为六的所有精确选择数阈值。它询问已知的规范构造能否在所有可容许带指标列表族中达到最小覆盖数。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantified range begins at six. Table 5 gives canonical upper bounds at six and seven and strict improvements for three through five. The exceptional canonical formula at size two is outside the range.",
+        "correspondence": {
+          "conclusion": "The specified canonical number is an IsLeast element of the set of positive feasible completion sizes. That asserts membership and a lower bound against every member, giving exact equality with the threshold.",
+          "correspondence": "By the covering criterion and equation (3), minimizing over all admissible families and their completions gives the threshold. The palette cap follows from the size of the union, and inclusion-exclusion makes the grouped natural subtraction agree with the source formula.",
+          "definitions": "The finite palette encodes an indexed family of uniform finite lists. Hitting, inclusion-minimality, admissibility, and completion are the predicates from Sections 1 and 2. The canonical value is given by equations (2) and (7).",
+          "hypotheses": "The list size ranges over all natural numbers at least six. The index set fixes the excess at two. The all-family minimum requires uniform list size and the hitting-set lower bound and permits repetitions and overlaps.",
+          "reviewer": "site-review-B-zNzQyzXdPdmwCNUxZCXQaF7y3f8gl765i7F2YJv9I",
+          "scope": "This is the global finite equality of Conjecture 8.1. Theorem 3.2 computes the two-center value, Corollary 3.3 minimizes in the block-construction class, and Conjectures 8.2 and 8.3 and Problem 8.4 have different conclusions.",
+          "source_statement": "Conjecture 8.1, page 35 of arXiv version one, asks for equality of the finite threshold at excess two and the disjoint-center canonical covering number for every integer list size at least six."
+        },
+        "dependencies": "The interpretation uses the source covering criterion and equation (3), together with the canonical count in equation (2) and Theorem 3.2. The frozen target imports Mathlib and has no Trureturing declaration dependency.",
+        "domains": "Natural list sizes with the stated bound represent exactly the source integer domain. The target uses finite sets of colors, repeated lists at different indices, and finite sets of completion members.",
+        "evidence": {
+          "audit_sha256": "1e7a021ecdef842f937704041d2624539cf042d6253f155bedbf5ecbe3a0e1f3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4b24e364a9a4688244615e88b0c347a5ac7a4dee128ea66ff7e2801996dfe7fb"
+        },
+        "nonvacuity": "The disjoint blocks can be chosen with two disjoint transversals for every allowed size. Their union contains a minimal hitting set and all uniform subsets of that union give a completion. Theorem 3.2 gives a completion of the specified size.",
+        "preparer": "site-publication-536a1065b7a9cd90d803bb3b2bf110b63926f268",
+        "reviewer": "site-review-B-zNzQyzXdPdmwCNUxZCXQaF7y3f8gl765i7F2YJv9I",
+        "source_sha256": "05c4885722deac6b9a1179fb468452af44fc238a10f51ccfc535e1e4cd9f7f45",
+        "target_digest": "247190f4fd0cd13257bb9c3f163b3c5d083f360e97a6c691e071fd06bb26d3ef"
+      },
       "source": {
         "authors": [
           "Julian Allagan",
@@ -38,7 +62,7 @@
         "revision": "536a1065b7a9cd90d803bb3b2bf110b63926f268",
         "sha256": "05c4885722deac6b9a1179fb468452af44fc238a10f51ccfc535e1e4cd9f7f45"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "247190f4fd0cd13257bb9c3f163b3c5d083f360e97a6c691e071fd06bb26d3ef"
     }
   }
