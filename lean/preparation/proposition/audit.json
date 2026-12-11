@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first required list size is six. The strict improvements over the canonical construction at list sizes three through five are outside the quantified range.",
+      "clause": "universal-range",
+      "conclusion": "The body asks for equality of the choice-number threshold and the canonical covering number through the least feasible completion cardinality.",
+      "definitions": "The list size is the common number of colors per list. Conjecture 8.1 fixes the excess of the left part size over that list size at two.",
+      "dependencies": "Theorem 3.2 and Lemma 2.1 explain the two sides of the equality. The outer natural number quantifier and inclusive bound need no auxiliary Lean declarations.",
+      "hypotheses": "The lower bound of six is the only hypothesis on the outer integer parameter. The canonical construction places no restriction on the competing families.",
+      "nonvacuity": "Six is an allowed input, and the double-center block construction and its completions exist for each allowed list size.",
+      "quantifiers": "The source quantifies over every integer list size at least six. The target quantifies over natural list sizes and assumes the same inclusive lower bound.",
+      "scope_and_credit": "Section 8, Conjecture 8.1 on page 35 is the independent original question posed by Julian Allagan and the four coauthors of the November 2026 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right part must be positive. Every completion has a member because the finite palette contains a minimal hitting set for any admissible family.",
+      "clause": "threshold-as-least-completion",
+      "conclusion": "The criterion equates the graph threshold with the global minimum of completion sizes. IsLeast asserts that its specified number is attained and is at most every feasible size.",
+      "definitions": "A graph is choosable when every assignment of lists of the stated size admits a proper coloring from those lists. The threshold is the first positive size of the right part at which this property fails.",
+      "dependencies": "Lemma 2.1 and equation (3) on page 4 justify replacing graph coloring by the minimum over family and completion pairs without quantifying over right-side color names.",
+      "hypotheses": "The left part has exactly two more vertices than the list size. Lemma 2.1 restricts candidates for a noncolorable assignment to admissible left-side list families.",
+      "nonvacuity": "The canonical block family is admissible and a completion of it exists. Its known covering number supplies the feasible value demanded by IsLeast.",
+      "quantifiers": "For each fixed list size, the set tested by IsLeast ranges over positive natural cardinalities and allows any admissible indexed family with any completion.",
+      "scope_and_credit": "The covering reformulation is established in the source paper. Its application here preserves the global threshold of Conjecture 8.1 across all admissible indexed families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated sets may occur at distinct indices. Unused palette colors can be removed from any hitting set and cannot occur in an inclusion-minimal one.",
+      "clause": "indexed-admissible-families",
+      "conclusion": "Admissibility is equivalent to the minimum hitting-set size being at least the list size. Intersecting a palette hitting set with the color union preserves hitting and can only decrease its cardinality.",
+      "definitions": "A family is a function from the finite index set to finite sets of colors. A hitting set contains a witness color in every indexed list. Minimality excludes all proper hitting subsets.",
+      "dependencies": "The definitions of indexed families, hitting sets and deficit appear in Sections 1 and 2. The relabeling bound immediately after equation (3) is exactly the size of the Lean palette.",
+      "hypotheses": "The palette has enough colors for the union by the sum of the list sizes. Relabeling the union into this palette preserves list cardinalities and all incidence relations.",
+      "nonvacuity": "Every list is nonempty in the required range, so the color union hits all lists and contains an inclusion-minimal hitting subset.",
+      "quantifiers": "The family has exactly the list size plus two indices. Every index has a list of the common size, and every hitting subset is required to have at least that many colors.",
+      "scope_and_credit": "The source counts indices with multiplicity and admits arbitrary overlap patterns. Its Corollary 4.7 gives admissible families without the large disjoint subfamily of the canonical construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subset relation includes equality, so a hitting set of exactly the list size forces itself into the completion. Duplicate right-side lists can be removed.",
+      "clause": "completion-and-covering-number",
+      "conclusion": "The covering number minimizes completion cardinality for a fixed family. Minimizing over family and completion together gives the same global minimum as equation (3).",
+      "definitions": "The Lean completion is a finite set of finite color sets. The membership witness in an indexed list restricts each color of each completion member to the union.",
+      "dependencies": "The definitions on page 2 and the covering criterion on page 4 justify inclusion-minimality, the direction of containment, and the restriction to the color union.",
+      "hypotheses": "Admissibility ensures every minimal hitting set has at least the list size, so each such set can contain a completion member.",
+      "nonvacuity": "Taking all subsets of the union of the required size always completes an admissible family. The existence of a minimal hitting set forces any completion to have positive size.",
+      "quantifiers": "Each member of the completion is a list-size subset of the color union, and every inclusion-minimal hitting set must contain at least one member of the completion.",
+      "scope_and_credit": "The paper's definition of covering number counts completion members. The distinct task of classifying optimal completions is included in the authors' Problem 8.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At list size six the expression gives 21038 and at seven it gives 363671. Table 5 records upper bounds at those sizes, and the formula's special case at size two lies outside the target.",
+      "clause": "canonical-covering-value",
+      "conclusion": "The natural subtraction subtracts the twice-counted avoidance term after adding the joint avoidance term to the total. Inclusion-exclusion makes this grouped subtraction exact. IsLeast requires this value to be feasible and minimal.",
+      "definitions": "The canonical family consists of pairwise disjoint blocks and two disjoint transversals. Equation (7) adds the witness-covering term to the forced transversal count from equation (2).",
+      "dependencies": "Equation (2) on page 2 and Theorem 3.2 with equation (7) on page 7 give the value. Lemma 2.1 and equation (3) relate that feasible value to the threshold.",
+      "hypotheses": "A transversal selects one color from each block. The two transversals have no common color, and hitting the disjoint blocks ensures the canonical family's admissibility.",
+      "nonvacuity": "Two disjoint transversals exist by selecting two distinct colors per block. Theorem 3.2 gives a completion attaining the displayed canonical value.",
+      "quantifiers": "Theorem 3.2 gives the formula from list size three onward. Conjecture 8.1 asserts equality with the global minimum for every list size from six onward.",
+      "scope_and_credit": "The construction is cited to the earlier work listed as reference one. The five authors of the present preprint compute its two-center covering number and propose global optimality in the stated range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4b24e364a9a4688244615e88b0c347a5ac7a4dee128ea66ff7e2801996dfe7fb",
+  "repository": "lean4human/L4H-20261211-011815-4C62-AllaganCanonicalOptimalityForTwoCenters",
+  "reviewer_operation": "site-review-B-zNzQyzXdPdmwCNUxZCXQaF7y3f8gl765i7F2YJv9I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean account for the full independently stated Conjecture 8.1. The outer quantifier and lower bound, indexed uniform families, hitting and minimality conditions, admissibility, and completions are preserved. Lemma 2.1 and equation (3) identify their least feasible positive cardinality with the graph threshold. The explicit canonical value uses equations (2) and (7), and IsLeast preserves both attainment and global minimality. The two disjoint centers define the comparison value while all admissible families remain feasible competitors. The other conjectures and the classification problem in Section 8 have their own statements.",
+  "source_digest": "05c4885722deac6b9a1179fb468452af44fc238a10f51ccfc535e1e4cd9f7f45",
+  "target_id": "proposition"
+}

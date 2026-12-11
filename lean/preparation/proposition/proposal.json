@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $\\ell\\ge 6$, the choice-number threshold $t_2(\\ell)$ equals the covering number $U_2(\\ell)$ of the canonical family with two disjoint centers.\n$$\nt_2(\\ell)=U_2(\\ell).\n$$",
+      "id": "universal-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ℓ : ℕ, 6 ≤ ℓ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $K_{m,n}$ be the complete bipartite graph with parts of sizes $m$ and $n$. A graph is $\\ell$-choosable if every assignment of $\\ell$-element color lists to its vertices admits a proper coloring from the lists. The threshold $t_2(\\ell)$ is the least integer $n\\ge 1$ for which $K_{\\ell+2,n}$ is not $\\ell$-choosable.",
+      "id": "threshold-as-least-completion",
+      "lean_fragment": "    IsLeast {n : ℕ | 0 < n ∧\n      ∃ (family : Family) (completion : Finset (Finset Color)),\n        admissible family ∧ completes family completion ∧ completion.card = n} canonical",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an indexed family $\\mathcal F$ of $\\ell+2$ lists of size $\\ell$, a hitting set is a subset of the union of the lists that meets every list. The family is admissible if every hitting set has at least $\\ell$ colors.",
+      "id": "indexed-admissible-families",
+      "lean_fragment": "    let Color := Fin (ℓ * (ℓ + 2))\n    let Family := Fin (ℓ + 2) → Finset Color\n    let hits (family : Family) (T : Finset Color) : Prop :=\n      ∀ i : Fin (ℓ + 2), ∃ color ∈ family i, color ∈ T\n    let minimalHits (family : Family) (T : Finset Color) : Prop :=\n      hits family T ∧\n        ∀ S : Finset Color, S ⊆ T → S ≠ T → ¬ hits family S\n    let admissible (family : Family) : Prop :=\n      (∀ i : Fin (ℓ + 2), (family i).card = ℓ) ∧\n        (∀ T : Finset Color, hits family T → ℓ ≤ T.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A completion of an admissible family is a set of $\\ell$-element subsets of that union such that each inclusion-minimal hitting set contains at least one member of the completion. The covering number $\\operatorname{cov}_{\\ell}(\\mathcal F)$ is the least size of a completion. The covering criterion identifies $t_2(\\ell)$ with the minimum of $\\operatorname{cov}_{\\ell}(\\mathcal F)$ over all admissible indexed families of $\\ell+2$ lists of size $\\ell$. Repeated lists are allowed in the indexed family.",
+      "id": "completion-and-covering-number",
+      "lean_fragment": "    let completes (family : Family) (completion : Finset (Finset Color)) : Prop :=\n      (∀ C ∈ completion, C.card = ℓ ∧ ∀ color ∈ C, ∃ i : Fin (ℓ + 2), color ∈ family i) ∧\n        (∀ T : Finset Color, minimalHits family T → ∃ C ∈ completion, C ⊆ T)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The canonical family $\\mathcal F_0$ consists of $\\ell$ pairwise disjoint blocks of size $\\ell$ and two disjoint transversals of those blocks. Each transversal contains one color from each block and is called a center. The exact covering formula for $\\ell\\ge 3$ gives\n$$\nU_2(\\ell)=\\operatorname{cov}_{\\ell}(\\mathcal F_0)\n=\\ell^\\ell-2(\\ell-1)^\\ell+(\\ell-2)^\\ell+\\ell(\\ell-2)^{\\ell-2}.\n$$",
+      "id": "canonical-covering-value",
+      "lean_fragment": "    let canonical : ℕ :=\n      (ℓ ^ ℓ + (ℓ - 2) ^ ℓ - 2 * (ℓ - 1) ^ ℓ) + ℓ * (ℓ - 2) ^ (ℓ - 2)\n    IsLeast {n : ℕ | 0 < n ∧\n      ∃ (family : Family) (completion : Finset (Finset Color)),\n        admissible family ∧ completes family completion ∧ completion.card = n} canonical",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-536a1065b7a9cd90d803bb3b2bf110b63926f268",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full conjecture as a least-cardinality claim for completions of admissible indexed families. It uses a bounded color set and encodes both attainment of the canonical value and a universal lower bound on every feasible completion size.",
+      "credit": "Julian Allagan, Benkam Bobga Jr., Kevin Pereyra, Fidele F. Ngwane, and Shanzhen Gao posed Conjecture 8.1 and computed the canonical two-center covering number in Theorem 3.2. Their paper credits the block construction to earlier work by Allagan, Bobga, Su, W. Gao, and S. Gao.",
+      "motivation": "At fixed excess two, the finite threshold gives the first right part size at which a complete bipartite graph can fail to be colorable from lists of the prescribed size. This conjecture would determine that threshold for every list size at least six.",
+      "statement": "For every integer $\\ell\\ge 6$, the choice-number threshold $t_2(\\ell)$ equals the covering number $U_2(\\ell)$ of the canonical family with two disjoint centers.\n$$\nt_2(\\ell)=U_2(\\ell).\n$$",
+      "title": "Canonical optimality for the two-center choice-number threshold"
+    },
+    "zh": {
+      "contribution": "形式化目标把完整猜想表述为可容许带指标列表族的补全基数的最小值。它用有限色域容纳所有所用颜色，同时要求存在达到规范值的补全，并且每个可行补全的基数都至少达到该值。",
+      "credit": "Julian Allagan、Benkam Bobga Jr.、Kevin Pereyra、Fidele F. Ngwane 和 Shanzhen Gao 提出猜想八点一，并在定理三点二算出双中心规范列表族的覆盖数。论文将块构造追溯到 Allagan、Bobga、Su、W. Gao 和 S. Gao 的早期工作。",
+      "motivation": "固定左部顶点数比列表大小多二时，选择数阈值是完全二部图首次可能无法用各顶点列表中的颜色给相邻顶点染不同颜色的最小右部顶点数。该猜想若成立，将确定每个至少为六的列表大小所对应的有限阈值。",
+      "statement": "对每个整数 $\\ell\\ge 6$，选择数阈值 $t_2(\\ell)$ 等于具有两个互不相交的中心的规范列表族的覆盖数 $U_2(\\ell)$。\n$$\nt_2(\\ell)=U_2(\\ell).\n$$",
+      "title": "双中心选择数阈值的规范构造最优性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-011815-4C62-AllaganCanonicalOptimalityForTwoCenters",
+  "review_scope": {
+    "boundary_cases": "The quantified range begins at six. Table 5 gives canonical upper bounds at six and seven and strict improvements for three through five. The exceptional canonical formula at size two is outside the range.",
+    "correspondence": {
+      "conclusion": "The specified canonical number is an IsLeast element of the set of positive feasible completion sizes. That asserts membership and a lower bound against every member, giving exact equality with the threshold.",
+      "correspondence": "By the covering criterion and equation (3), minimizing over all admissible families and their completions gives the threshold. The palette cap follows from the size of the union, and inclusion-exclusion makes the grouped natural subtraction agree with the source formula.",
+      "definitions": "The finite palette encodes an indexed family of uniform finite lists. Hitting, inclusion-minimality, admissibility, and completion are the predicates from Sections 1 and 2. The canonical value is given by equations (2) and (7).",
+      "hypotheses": "The list size ranges over all natural numbers at least six. The index set fixes the excess at two. The all-family minimum requires uniform list size and the hitting-set lower bound and permits repetitions and overlaps.",
+      "reviewer": "site-review-B-zNzQyzXdPdmwCNUxZCXQaF7y3f8gl765i7F2YJv9I",
+      "scope": "This is the global finite equality of Conjecture 8.1. Theorem 3.2 computes the two-center value, Corollary 3.3 minimizes in the block-construction class, and Conjectures 8.2 and 8.3 and Problem 8.4 have different conclusions.",
+      "source_statement": "Conjecture 8.1, page 35 of arXiv version one, asks for equality of the finite threshold at excess two and the disjoint-center canonical covering number for every integer list size at least six."
+    },
+    "dependencies": "The interpretation uses the source covering criterion and equation (3), together with the canonical count in equation (2) and Theorem 3.2. The frozen target imports Mathlib and has no Trureturing declaration dependency.",
+    "domains": "Natural list sizes with the stated bound represent exactly the source integer domain. The target uses finite sets of colors, repeated lists at different indices, and finite sets of completion members.",
+    "nonvacuity": "The disjoint blocks can be chosen with two disjoint transversals for every allowed size. Their union contains a minimal hitting set and all uniform subsets of that union give a completion. Theorem 3.2 gives a completion of the specified size.",
+    "preparer": "site-publication-536a1065b7a9cd90d803bb3b2bf110b63926f268",
+    "reviewer": "site-review-B-zNzQyzXdPdmwCNUxZCXQaF7y3f8gl765i7F2YJv9I",
+    "source_sha256": "05c4885722deac6b9a1179fb468452af44fc238a10f51ccfc535e1e4cd9f7f45",
+    "target_digest": "247190f4fd0cd13257bb9c3f163b3c5d083f360e97a6c691e071fd06bb26d3ef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Julian Allagan",
+      "Benkam Bobga Jr.",
+      "Kevin Pereyra",
+      "Fidele F. Ngwane",
+      "Shanzhen Gao"
+    ],
+    "locator": "Section Eight, Conjecture 8.1, page 35.",
+    "path": "README.md",
+    "prior_credit": "Julian Allagan, Benkam Bobga Jr., Kevin Pereyra, Fidele F. Ngwane, and Shanzhen Gao posed the conjecture and computed the covering number for the canonical family with two disjoint centers.",
+    "revision": "536a1065b7a9cd90d803bb3b2bf110b63926f268",
+    "sha256": "05c4885722deac6b9a1179fb468452af44fc238a10f51ccfc535e1e4cd9f7f45"
+  },
+  "source_digest": "05c4885722deac6b9a1179fb468452af44fc238a10f51ccfc535e1e4cd9f7f45",
+  "sources": {
+    "README.md": {
+      "sha256": "05c4885722deac6b9a1179fb468452af44fc238a10f51ccfc535e1e4cd9f7f45"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ ℓ : ℕ, 6 ≤ ℓ →\n    let Color := Fin (ℓ * (ℓ + 2))\n    let Family := Fin (ℓ + 2) → Finset Color\n    let hits (family : Family) (T : Finset Color) : Prop :=\n      ∀ i : Fin (ℓ + 2), ∃ color ∈ family i, color ∈ T\n    let minimalHits (family : Family) (T : Finset Color) : Prop :=\n      hits family T ∧\n        ∀ S : Finset Color, S ⊆ T → S ≠ T → ¬ hits family S\n    let admissible (family : Family) : Prop :=\n      (∀ i : Fin (ℓ + 2), (family i).card = ℓ) ∧\n        (∀ T : Finset Color, hits family T → ℓ ≤ T.card)\n    let completes (family : Family) (completion : Finset (Finset Color)) : Prop :=\n      (∀ C ∈ completion, C.card = ℓ ∧ ∀ color ∈ C, ∃ i : Fin (ℓ + 2), color ∈ family i) ∧\n        (∀ T : Finset Color, minimalHits family T → ∃ C ∈ completion, C ⊆ T)\n    let canonical : ℕ :=\n      (ℓ ^ ℓ + (ℓ - 2) ^ ℓ - 2 * (ℓ - 1) ^ ℓ) + ℓ * (ℓ - 2) ^ (ℓ - 2)\n    IsLeast {n : ℕ | 0 < n ∧\n      ∃ (family : Family) (completion : Finset (Finset Color)),\n        admissible family ∧ completes family completion ∧ completion.card = n} canonical\n",
+    "state": "preparing",
+    "target_digest": "247190f4fd0cd13257bb9c3f163b3c5d083f360e97a6c691e071fd06bb26d3ef"
+  },
+  "target_id": "proposition"
+}
