@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011815-4C62-AllaganCanonicalOptimalityForTwoCenters",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $\\ell\\ge 6$, the choice-number threshold $t_2(\\ell)$ equals the covering number $U_2(\\ell)$ of the canonical family with two disjoint centers.\n$$\nt_2(\\ell)=U_2(\\ell).\n$$",
+          "title": "Canonical optimality for the two-center choice-number threshold",
+          "value": "The conjecture would determine the exact choice-number threshold at fixed excess two for every list size at least six. It asks whether the known canonical construction attains the minimum over all admissible indexed list families."
+        },
+        "zh": {
+          "statement": "对每个整数 $\\ell\\ge 6$，选择数阈值 $t_2(\\ell)$ 等于具有两个互不相交的中心的规范列表族的覆盖数 $U_2(\\ell)$。\n$$\nt_2(\\ell)=U_2(\\ell).\n$$",
+          "title": "双中心选择数阈值的规范构造最优性",
+          "value": "该猜想若成立，将确定小侧顶点数比列表大小多二时、列表大小至少为六的所有精确选择数阈值。它询问已知的规范构造能否在所有可容许带指标列表族中达到最小覆盖数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Julian Allagan",
+          "Benkam Bobga Jr.",
+          "Kevin Pereyra",
+          "Fidele F. Ngwane",
+          "Shanzhen Gao"
+        ],
+        "locator": "Section Eight, Conjecture 8.1, page 35.",
+        "path": "README.md",
+        "prior_credit": "Julian Allagan, Benkam Bobga Jr., Kevin Pereyra, Fidele F. Ngwane, and Shanzhen Gao posed the conjecture and computed the covering number for the canonical family with two disjoint centers.",
+        "revision": "536a1065b7a9cd90d803bb3b2bf110b63926f268",
+        "sha256": "05c4885722deac6b9a1179fb468452af44fc238a10f51ccfc535e1e4cd9f7f45"
+      },
+      "state": "preparing",
+      "target_digest": "247190f4fd0cd13257bb9c3f163b3c5d083f360e97a6c691e071fd06bb26d3ef"
+    }
+  }
 }
